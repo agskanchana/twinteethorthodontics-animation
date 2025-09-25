@@ -66,9 +66,7 @@ class ScrollAnimationController {
   handleScroll() {
     if (this.isTransitioning) return;
 
-    const scrollY = window.scrollY;
     const windowHeight = window.innerHeight;
-
     let activeSection = 1;
 
     // Determine which section should be active based on scroll position
@@ -76,15 +74,23 @@ class ScrollAnimationController {
       const rect = section.getBoundingClientRect();
       const sectionTop = rect.top;
       const sectionHeight = rect.height;
-
-      // Section is active if it's prominently visible
       const visibilityThreshold = windowHeight * this.SCROLL_THRESHOLD;
-
-      if (sectionTop <= visibilityThreshold &&
-          sectionTop + sectionHeight > windowHeight * (1 - this.SCROLL_THRESHOLD)) {
+      if (
+        sectionTop <= visibilityThreshold &&
+        sectionTop + sectionHeight > windowHeight * (1 - this.SCROLL_THRESHOLD)
+      ) {
         activeSection = index + 1;
       }
     });
+
+    // If scrolled past the last section, keep the last section active
+    const lastSection = this.sections[this.sections.length - 1];
+    if (lastSection) {
+      const lastRect = lastSection.getBoundingClientRect();
+      if (lastRect.bottom <= windowHeight * this.SCROLL_THRESHOLD) {
+        activeSection = this.sections.length;
+      }
+    }
 
     // Update active section if changed
     if (activeSection !== this.currentSection) {
