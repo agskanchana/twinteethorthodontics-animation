@@ -1,0 +1,421 @@
+
+
+:root {
+  /* Animation timing variables - adjust these for different feel */
+  --fade-duration: 0.6s;
+  --image-transition: 0.8s;
+  --scroll-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Visual customization variables */
+  --primary-color: #2dd4bf;
+  --text-color: #374151;
+  --text-light: #6b7280;
+  --bg-color: #ffffff;
+  --fade-opacity: 0.3;
+  --border-radius: 12px;
+
+  /* Layout variables */
+  --max-width: 1200px;
+  --section-spacing: 4rem;
+  --image-aspect: 0.75; /* More rectangular like screenshot */
+
+  /* Mission section variables */
+  --mission-bg: #f8f9fa;
+  --mission-green: #5a6c57;
+  --mission-pink: #e8b4c8;
+  --mission-text: #4a5568;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  scroll-behavior: smooth;
+}
+
+/* Demo wrapper for centered layout */
+.demo-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* Main container */
+.scroll-animation-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  min-height: 200vh; /* Allow for scroll-triggered animations */
+}
+
+/* Content sections (left side) */
+.content-sections {
+  position: relative;
+}
+
+.content-section {
+  padding: var(--section-spacing) 0;
+  opacity: var(--fade-opacity);
+  transform: translateY(20px);
+  transition:
+    opacity var(--fade-duration) var(--scroll-easing),
+    transform var(--fade-duration) var(--scroll-easing);
+  will-change: opacity, transform;
+}
+
+.content-section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content-section h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.content-section p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  max-width: 90%;
+}
+
+/* Image container (right side) */
+.image-container {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+}
+
+.image-wrapper {
+  position: relative;
+  aspect-ratio: var(--image-aspect);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.section-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity var(--image-transition) var(--scroll-easing),
+    transform var(--image-transition) var(--scroll-easing);
+  will-change: opacity, transform;
+}
+
+.section-image.changing {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+/* Control bar */
+.control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.control-bar button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s var(--scroll-easing);
+}
+
+.control-bar button:hover {
+  background: #0891b2;
+  transform: translateY(-2px);
+}
+
+.control-bar button:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Section indicators */
+.section-indicators {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.indicator {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  background: #d1d5db !important;
+  transition: all 0.3s var(--scroll-easing) !important;
+}
+
+.indicator.active {
+  background: var(--primary-color) !important;
+  transform: scale(1.2) !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .scroll-animation-container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Hide the sticky image container on mobile */
+  .image-container {
+    display: none;
+  }
+
+  /* Create mobile layout with individual image-content pairs */
+  .content-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .content-section {
+    padding: 0;
+    opacity: 1 !important; /* Always show all sections on mobile */
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Add individual images for each section on mobile */
+  .content-section::before {
+    content: '';
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--image-aspect);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .content-section[data-section="1"]::before {
+    background-image: url('https://cdn.prod.website-files.com/6474f6afc00f90b752e5613b/654c18eacadd1d0238bcc4c5_TWIN-kiddo-in-dental-chair.webp');
+  }
+
+  .content-section[data-section="2"]::before {
+    background-image: url('https://cdn.prod.website-files.com/6474f6afc00f90b752e5613b/654bd16f550e849cb63b3c79_TWIN-kiddo.webp');
+  }
+
+  .content-section[data-section="3"]::before {
+    background-image: url('https://cdn.prod.website-files.com/6474f6afc00f90b752e5613b/654c1823b37e0562a63e3d59_TWIN-come-play-for-free-toys.webp');
+  }
+
+  .content-section h2 {
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    margin-bottom: 1rem;
+  }
+
+  .content-section p {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .demo-wrapper {
+    padding: 1rem;
+  }
+}/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .content-section,
+  .section-image {
+    transition: opacity 0.3s ease;
+  }
+
+  .content-section {
+    transform: none;
+  }
+
+  .section-image.changing {
+    transform: none;
+  }
+
+  body {
+    scroll-behavior: auto;
+  }
+}
+
+/* Loading state */
+.section-image[src=""],
+.section-image:not([src]) {
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-image[src=""]:before,
+.section-image:not([src]):before {
+  content: "Loading...";
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* Smooth focus indicators */
+*:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Animation performance optimizations */
+.content-section:not(.active) {
+  will-change: auto;
+}
+
+.section-image:not(.changing) {
+  will-change: auto;
+}
+
+/* Mission Section Styles */
+.mission-section {
+  background-color: var(--mission-bg);
+  padding: 6rem 0;
+  margin-top: 4rem;
+}
+
+.mission-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.mission-content {
+  max-width: 500px;
+}
+
+.mission-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--mission-green);
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.mission-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mission-text);
+  text-align: center;
+}
+
+.why-choose-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.why-choose-background {
+  position: relative;
+  text-align: center;
+}
+
+.why-choose-text-large {
+  position: absolute;
+  font-size: clamp(6rem, 12vw, 12rem);
+  font-weight: 300;
+  color: var(--mission-pink);
+  opacity: 0.3;
+  white-space: nowrap;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.02em;
+}
+
+.why-choose-title {
+  position: relative;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--mission-green);
+  z-index: 2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.twin-teeth-logo {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 3;
+}
+
+.logo-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.9rem;
+  color: var(--mission-green);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+/* Responsive adjustments for mission section */
+@media (max-width: 768px) {
+  .mission-wrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .mission-text {
+    text-align: left;
+  }
+
+  .why-choose-section {
+    min-height: 300px;
+  }
+
+  .twin-teeth-logo {
+    position: static;
+    margin-top: 2rem;
+  }
+
+  .logo-text {
+    writing-mode: horizontal-tb;
+    text-orientation: initial;
+  }
+
+  .why-choose-text-large {
+    font-size: 4rem;
+  }
+}
